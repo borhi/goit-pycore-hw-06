@@ -101,15 +101,19 @@ if __name__ == "__main__":
     for name, record in book.data.items():
         print(record)
 
-    john = book.find("John")
     try:
-        john.edit_phone("1234567890", "1112223333")
-    except PhoneNotFoundError as e:
-        print(f"PhoneNotFoundError: {e}")
+        john = book.find("John")
+    except RecordNotFoundError as e:
+        print(f"RecordNotFoundError: {e}")
     else:
-        print(john)
-        found_phone = john.find_phone("5555555555")
-        print(f"{john.name}: {found_phone}")
+        try:
+            john.edit_phone("1234567890", "1112223333")
+        except PhoneNotFoundError as e:
+            print(f"PhoneNotFoundError: {e}")
+        else:
+            print(john)
+            found_phone = john.find_phone("5555555555")
+            print(f"{john.name}: {found_phone}")
 
     try:
         book.delete("Jane")

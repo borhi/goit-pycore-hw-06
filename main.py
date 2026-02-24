@@ -9,7 +9,7 @@ class RecordNotFoundError(KeyError):
     pass
 
 
-class PhoneNotFoundError(ValueError):
+class PhoneNotFoundError(KeyError):
     pass
 
 
